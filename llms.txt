@@ -1,0 +1,37 @@
+# AI Performance Coach Agent
+
+> AI Performance Coach Agent: AI agent performance review, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It makes a team of AI agents better every month: a counted weekly retro on sent-back work, a monthly KPI scorecard per agent, a six-point rubric for one output and exact before and after. Free under Apache-2.0.
+
+AI Performance Coach Agent is part of Xtarvrse Skills (https://github.com/bhaweshtibrewal/xtarvrse-skills).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/ai-performance-coach-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.1.0. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/ai-performance-coach-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/ai-performance-coach-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/ai-performance-coach-agent/blob/main/skills/ai-performance-coach-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/ai-performance-coach-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [kpi-scorecard.md](https://github.com/bhaweshtibrewal/ai-performance-coach-agent/blob/main/skills/ai-performance-coach-agent/references/kpi-scorecard.md): reference the skill loads on demand
+- [output-rubric.md](https://github.com/bhaweshtibrewal/ai-performance-coach-agent/blob/main/skills/ai-performance-coach-agent/references/output-rubric.md): reference the skill loads on demand
+- [retro-template.md](https://github.com/bhaweshtibrewal/ai-performance-coach-agent/blob/main/skills/ai-performance-coach-agent/references/retro-template.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/ai-performance-coach-agent/blob/main/skills/ai-performance-coach-agent/references/worked-example.md): one full invented month, from tally to re-test
+- [retro_tally.py](https://github.com/bhaweshtibrewal/ai-performance-coach-agent/blob/main/skills/ai-performance-coach-agent/scripts/retro_tally.py): standard-library work log counter
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/ai-performance-coach-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/ai-performance-coach-agent` then `/plugin install ai-performance-coach-agent@ai-performance-coach-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/ai-performance-coach-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/ai-performance-coach-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/ai-performance-coach-agent/blob/main/CITATION.cff): how to cite this repo

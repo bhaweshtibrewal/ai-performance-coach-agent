@@ -1,0 +1,12 @@
+{
+  "name": "ai-performance-coach-agent",
+  "description": "Makes a team of AI agents better every month: a counted weekly retro on sent-back work, a monthly KPI scorecard per agent, a six-point rubric for one output and exact before and after instruction edits that fix repeated mistakes at the source. Use it when an agent keeps making the same mistake, to evaluate my agents, build an agent scorecard, run a retro, review one output, check a prompt regression or decide whether evidence points to an instruction fix or a bigger model.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/ai-performance-coach-agent",
+  "repository": "https://github.com/bhaweshtibrewal/ai-performance-coach-agent",
+  "license": "Apache-2.0",
+  "keywords": ["operations", "agent skill", "xtarvrse"]
+}
