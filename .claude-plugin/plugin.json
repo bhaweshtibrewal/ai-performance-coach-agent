@@ -1,7 +1,7 @@
 {
   "name": "ai-performance-coach-agent",
   "description": "Use when an agent keeps making the same mistake, when you want this week's retro on your AI agents, a monthly scorecard, a grade for one output or an answer to whether a quality drop is a prompt regression. Counts sent-back work from a log, flags every reason that repeats and writes the exact before and after edit to the agent's instructions, with a test to re-run. Also says when the evidence points to a bigger model and when it does not. Not for choosing which model each task runs on as a cost policy (use token-optimization-lead-agent) or for reading raw usage and cost data (use token-usage-analyst-agent).",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
