@@ -1,6 +1,6 @@
 {
   "description": "AI Performance Coach Agent: AI agent performance review, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It makes a team of AI agents better every month: a counted weekly retro on sent-back work, a monthly KPI scorecard per agent. Apache-2.0.",
-  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/ai-performance-coach-agent/",
+  "homepage": "https://bhaweshtibrewal.com/ai-agents/ai-performance-coach-agent/",
   "topics": [
     "ai-agent-evaluation",
     "agent-performance",
