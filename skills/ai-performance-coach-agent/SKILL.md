@@ -1,13 +1,13 @@
 ---
 name: ai-performance-coach-agent
 description: >-
-  Makes a team of AI agents better every month: a counted weekly retro on sent-back work, a monthly KPI scorecard per agent, a six-point rubric for one output and exact before and after instruction edits that fix repeated mistakes at the source. Use it when an agent keeps making the same mistake, to evaluate my agents, build an agent scorecard, run a retro, review one output, check a prompt regression or decide whether evidence points to an instruction fix or a bigger model.
+  Use when an agent keeps making the same mistake, when you want this week's retro on your AI agents, a monthly scorecard, a grade for one output or an answer to whether a quality drop is a prompt regression. Counts sent-back work from a log, flags every reason that repeats and writes the exact before and after edit to the agent's instructions, with a test to re-run. Also says when the evidence points to a bigger model and when it does not. Not for choosing which model each task runs on as a cost policy (use token-optimization-lead-agent) or for reading raw usage and cost data (use token-usage-analyst-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/ai-performance-coach-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # AI Performance Coach Agent
@@ -185,8 +185,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `ai-performance-coach-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-performance-coach-agent and opens a pull request that adds the
-  text to `skills/ai-performance-coach-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/ai-performance-coach-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

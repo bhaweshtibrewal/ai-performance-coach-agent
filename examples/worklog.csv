@@ -1,0 +1,10 @@
+agent,task,verdict,reason
+writer,blog intro,sent back,no delivery note
+writer,pricing page,sent back,no delivery note
+writer,release post,accepted,
+writer,faq,sent back,no delivery note
+writer,case study,sent back,no delivery note
+writer,newsletter,accepted,
+support,refund reply,accepted,
+support,bug reply,sent back,format slip
+support,how-to reply,accepted,
