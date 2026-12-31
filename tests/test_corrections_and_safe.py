@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import os
 import pathlib
 import sys
 import tempfile
@@ -106,3 +107,10 @@ def test_tally_hard_files():
     assert call(T, csvfile(""))[0] == 2 and call(T, csvfile("agent,task,verdict,reason\n"))[0] == 2
     assert "| a | 1 | 1 |" in call(T, csvfile("agent;task;verdict;reason\na;1;no;1,234.50 on 2026-09-01\n", "utf-16"))[1]
     assert "| a | 1 | 1 |" in call(T, csvfile('﻿Agent,Task,Verdict,Reason\na,1,no,"too long, ""salesy"""\n'))[1]
+
+
+def test_files_older_than_the_period_are_skipped_and_said():
+    d = logs(old=[said("x")], new=[said("y")])
+    os.utime(d / "old.jsonl", (1e9, 1e9))
+    _, out, _ = call(F, "--logs", d, "--today", "2026-09-12")
+    assert "1 messages you typed" in out and "1 older files not opened" in out

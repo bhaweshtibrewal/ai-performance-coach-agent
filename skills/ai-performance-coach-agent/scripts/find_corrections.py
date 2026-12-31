@@ -79,13 +79,16 @@ def text_of(content):
     return ""
 
 
-def from_logs(root, stats):
+def from_logs(root, stats, since=None):
     """(session, place, time, project, text) for each message a person typed in a main session."""
     seen = set()
     for path in sorted(root.rglob("*.jsonl")):
         if "subagents" in path.parts:
             continue  # there the "user" is another agent
         try:
+            if since and path.stat().st_mtime < since.timestamp():  # a file last written before the period cannot hold a call from it
+                stats["older files not opened"] += 1
+                continue
             lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
         except OSError:
             stats["files not readable"] += 1
@@ -183,12 +186,12 @@ def main(argv=None):
     if not (src.is_file() if a.chat else src.is_dir()):
         print(f"find_corrections: {'no file' if a.chat else 'no folder'} {src}", file=sys.stderr)
         return 2
+    since = now - timedelta(days=a.days) if a.days else None
     try:
-        turns = list(from_chat(src, stats) if a.chat else from_logs(src, stats))
+        turns = list(from_chat(src, stats) if a.chat else from_logs(src, stats, since))
     except (ValueError, OSError) as e:
         print(f"find_corrections: cannot read {src.name}: {type(e).__name__}", file=sys.stderr)
         return 2
-    since = now - timedelta(days=a.days) if a.days else None
     turns = [t for t in turns if (not since or not t[2] or since <= t[2] <= now) and (not a.project or t[3] == a.project)]
     if not turns:
         print(f"find_corrections: nothing to count. {stats['files']} files read, no message typed by a person" + (f" in the last {a.days} days" if a.days else "")
