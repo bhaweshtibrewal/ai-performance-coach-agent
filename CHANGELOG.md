@@ -2,6 +2,12 @@
 
 All notable changes to AI performance coach are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- The page has a new title: "AI Performance Coach: correct your AI once, not every week". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.0
 
 - New: `scripts/find_corrections.py` finds every time you corrected the agent in Claude Code sessions or a chat export. It gives the
