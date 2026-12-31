@@ -19,28 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**AI Performance Coach Agent** is a free, open-source AI agent skill. It makes a team of AI agents better every month with a weekly retro, a KPI scorecard per agent, a six-point review rubric and exact instruction edits. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**AI Performance Coach Agent** is a free, open-source AI agent skill. It finds every time you corrected your AI agent in the sessions you already have, shows what you keep repeating and writes the exact edit to its instructions. For several agents it adds a weekly retro and a scorecard. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-**How often do I have to correct my agent, and what do I keep repeating?** One command, on the sessions you already have:
-
-```text
-$ python3 scripts/find_corrections.py --show
-CORRECTIONS: 7 of 32, 22 in 100
-  2026-W36    5 of 16    31 in 100
-  2026-W37    2 of 16    12 in 100
-
-said done, was not: 2 in 1 sessions
-  s002-acm:5  "You said it works. The same error is back."
-
-TYPED IN 3 OR MORE SESSIONS: 2. A rule among them belongs in the agent's instructions
-  3 sessions: "Use British spelling in everything you write."
-  3 sessions: "Do not use exclamation marks in texts."
-```
-
-Shortened, from the invented sessions in `examples/sessions`. Without `--show` it prints counts and places only, never your words. It
-reads Claude Code logs or a chat export. It knows English signal words, misses polite corrections and can take a harmless line for one.
 
 <h3>A quiet fortnight says so</h3>
 
@@ -98,6 +79,11 @@ python3 ../skills/ai-performance-coach-agent/scripts/retro_tally.py worklog2.csv
 ```
 
 </details>
+
+## What the script does not do
+
+`find_corrections.py` reads Claude Code logs or a chat export. Without `--show` it prints counts and places only, never your words. It
+knows English signal words, misses polite corrections and can take a harmless line for one.
 
 ## Quick install
 
