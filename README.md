@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="AI Performance Coach Agent: Weekly retros and monthly scorecards that make AI agents better. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="AI Performance Coach Agent: See what you keep correcting in your AI agent, then fix the instruction once. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # AI Performance Coach Agent: AI agent performance review
 
-<h3>Find the missing line in an agent's instructions that keeps getting its work sent back.</h3>
+<h3>See what you keep correcting in your AI agent, then fix the instruction once.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of retro_tally.py: the writer agent was sent back 4 times for the same reason and gets a ready pattern entry." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of find_corrections.py on invented sessions: 7 of 32 messages were corrections and two instructions were typed in three sessions." width="100%"></picture></p>
 
 </div>
 
@@ -23,25 +23,33 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>A quiet fortnight says so</h3>
-
-<img align="right" src="assets/row-1.svg" alt="A quiet fortnight says so: a captured run" width="470">
-
-When no reason repeats, it says that and leaves single incidents for you to judge by hand.
-
-<br clear="all">
-
 <h3>The fix is an exact edit</h3>
 
-<img align="right" src="assets/row-2.svg" alt="The fix is an exact edit: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="The fix is an exact edit: quoted from the worked example" width="470">
 
 Each repeated mistake gets the old wording, the new wording and a test to re-run.
 
 <br clear="all">
 
+<h3>The reason that repeats</h3>
+
+<img align="right" src="assets/row-2.svg" alt="The reason that repeats: a captured run" width="470">
+
+Keep a log and it counts which agent was sent back, how often and for what.
+
+<br clear="all">
+
+<h3>A quiet fortnight says so</h3>
+
+<img align="right" src="assets/row-3.svg" alt="A quiet fortnight says so: a captured run" width="470">
+
+When no reason repeats, it says that and leaves single incidents for you to judge by hand.
+
+<br clear="all">
+
 <h3>A bigger model is not the first answer</h3>
 
-<img align="right" src="assets/row-3.svg" alt="A bigger model is not the first answer: quoted from the worked example" width="470">
+<img align="right" src="assets/row-4.svg" alt="A bigger model is not the first answer: quoted from the worked example" width="470">
 
 It reads the send-backs first and recommends a model change only when the evidence points there.
 
@@ -74,16 +82,12 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/ai-performance-coach-agent
 cd ai-performance-coach-agent/examples
-python3 ../skills/ai-performance-coach-agent/scripts/retro_tally.py worklog.csv
+python3 ../skills/ai-performance-coach-agent/scripts/find_corrections.py --logs sessions --days 0 --show | sed -n "2,13p;23,25p"
+python3 ../skills/ai-performance-coach-agent/scripts/retro_tally.py worklog.csv | sed -n 6,9p
 python3 ../skills/ai-performance-coach-agent/scripts/retro_tally.py worklog2.csv
 ```
 
 </details>
-
-## What the script does not do
-
-`find_corrections.py` reads Claude Code logs or a chat export. Without `--show` it prints counts and places only, never your words. It
-knows English signal words, misses polite corrections and can take a harmless line for one.
 
 ## Quick install
 
@@ -168,6 +172,16 @@ Build an agent scorecard for last month from agents/goals.md. Write "unmeasured"
 ```text
 Our support agent wants a bigger model. Check the evidence against your fix table first.
 ```
+
+</details>
+
+<details>
+<summary><b>What it does not do</b></summary>
+
+## What the script does not do
+
+`find_corrections.py` reads Claude Code logs or a chat export. Without `--show` it prints counts and places only, never your words. It
+knows English signal words, misses polite corrections and can take a harmless line for one.
 
 </details>
 
