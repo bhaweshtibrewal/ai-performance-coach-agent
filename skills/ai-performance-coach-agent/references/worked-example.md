@@ -28,7 +28,7 @@ undo: 1 in 1 sessions
 step left out: 1 in 1 sessions
   s006-acm:3  "You forgot to run the tests."
 
-TYPED IN 3 OR MORE SESSIONS: 2. Each one belongs in the agent's instructions
+TYPED IN 3 OR MORE SESSIONS: 2. A rule among them belongs in the agent's instructions
   3 sessions: "Use British spelling in everything you write."
   3 sessions: "Do not use exclamation marks in texts."
 ```

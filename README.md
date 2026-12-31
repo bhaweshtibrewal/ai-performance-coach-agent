@@ -34,7 +34,7 @@ CORRECTIONS: 7 of 32, 22 in 100
 said done, was not: 2 in 1 sessions
   s002-acm:5  "You said it works. The same error is back."
 
-TYPED IN 3 OR MORE SESSIONS: 2. Each one belongs in the agent's instructions
+TYPED IN 3 OR MORE SESSIONS: 2. A rule among them belongs in the agent's instructions
   3 sessions: "Use British spelling in everything you write."
   3 sessions: "Do not use exclamation marks in texts."
 ```

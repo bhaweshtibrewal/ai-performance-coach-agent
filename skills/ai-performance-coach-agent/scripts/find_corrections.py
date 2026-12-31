@@ -11,7 +11,7 @@ It gives the share of your requests that were corrections per week and per kind.
 more sessions. Those belong in the agent's instructions. Run it again after an edit: the share should fall.
 Without --show it prints counts and places only, never a word you wrote.
 Limits: it knows English signal words. It misses polite or indirect corrections and takes some harmless lines for one, so look
-at the lines before you change anything. It cannot tell whether you or the agent was right.
+at the lines before you change anything. The share is a lower bound: compare it with itself over time, not with somebody else's. It cannot tell whether you or the agent was right.
 Exit codes: 0 printed, 2 nothing could be read. Python 3.9 or newer, standard library only.
 """
 import argparse
@@ -228,7 +228,7 @@ def main(argv=None):
         for t in rows[-3:]:
             print(f"  {t[1]}" + (f"  \"{mask(t[4])}\"" if a.show and kind != STOPPED else ""))
     orders = standing_orders(turns)
-    print(f"\nTYPED IN 3 OR MORE SESSIONS: {len(orders)}" + (". Each one belongs in the agent's instructions" if orders else ""))
+    print(f"\nTYPED IN 3 OR MORE SESSIONS: {len(orders)}" + (". A rule among them belongs in the agent's instructions" if orders else ""))
     for words, sessions, places, sample in orders[:10]:
         print(f"  {len(sessions)} sessions: " + (f"\"{mask(sample)}\"" if a.show else f"{len(words)} key words, last at {places[-1]}"))
     if a.worklog:

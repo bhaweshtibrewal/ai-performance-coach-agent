@@ -32,12 +32,14 @@ with `--show`, which masks mail addresses, keys and numbers.
 
 First answer, in this order:
 
-1. **Typed in 3 or more sessions**: write each one into the agent's instructions now. This is the surest win.
+1. **Typed in 3 or more sessions**: write each rule among them into the agent's instructions
+   now. This is the surest win. A question they ask often is not a rule.
 2. **The largest kind of correction**: one before and after edit, by the table below.
 3. **The number to beat**: "22 in 100 this month. We look again in two weeks."
 
 Exit code 2 means nothing was read. Say that. It is never "no mistakes". The script knows English signal words, misses polite
-corrections and takes some harmless lines for one, so read the lines before you blame anything.
+corrections and takes some harmless lines for one, so read the lines before you blame anything. The share is a lower bound. Only
+compare it with their own earlier share.
 
 ## From the kind of correction to the fix
 
