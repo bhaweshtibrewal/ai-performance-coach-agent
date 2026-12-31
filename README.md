@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/ai-performance-coach-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/ai-performance-coach-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,25 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **AI Performance Coach Agent** is a free, open-source AI agent skill. It makes a team of AI agents better every month with a weekly retro, a KPI scorecard per agent, a six-point review rubric and exact instruction edits. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**How often do I have to correct my agent, and what do I keep repeating?** One command, on the sessions you already have:
+
+```text
+$ python3 scripts/find_corrections.py --show
+CORRECTIONS: 7 of 32, 22 in 100
+  2026-W36    5 of 16    31 in 100
+  2026-W37    2 of 16    12 in 100
+
+said done, was not: 2 in 1 sessions
+  s002-acm:5  "You said it works. The same error is back."
+
+TYPED IN 3 OR MORE SESSIONS: 2. Each one belongs in the agent's instructions
+  3 sessions: "Use British spelling in everything you write."
+  3 sessions: "Do not use exclamation marks in texts."
+```
+
+Shortened, from the invented sessions in `examples/sessions`. Without `--show` it prints counts and places only, never your words. It
+reads Claude Code logs or a chat export. It knows English signal words, misses polite corrections and can take a harmless line for one.
 
 <h3>A quiet fortnight says so</h3>
 
@@ -52,16 +71,16 @@ It reads the send-backs first and recommends a model change only when the eviden
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The skill gives the agent a coach's loop for a team of AI agents:
+The skill makes an agent stop repeating its mistakes:
 
-1. **Counted weekly retro.** `retro_tally.py` counts a CSV or JSONL work log, flags reasons that repeat and prints a blank pattern entry for each. The agent finds the cause in the setup and writes a before and after change.
-2. **Monthly goal report.** Grade each goal hit, close, missed or unmeasured, with evidence. A filled example shows the format.
-3. **Grade one output.** Six criteria scored 0 to 2, three of which can fail it alone.
-4. **Close the loop.** Pass the change to the maintainer, re-run the task and grade it again.
-5. **Signal to fix table.** Skipped steps, format drift, missing facts, tool misuse and reasoning errors each map to a fix and the evidence it needs. Instructions change before the model does.
-6. **Clear hand-offs.** Model routing, usage data and long instruction files go to the crew members who own them.
-
-The `references/` folder holds the pattern review template, the goal report with a filled example, the grading sheet and a worked example of one full month.
+1. **Finds your corrections** in session logs or a chat export (`scripts/find_corrections.py`): the share in 100, per week and
+   per kind. No work log needed.
+2. **Finds what you keep typing.** An instruction typed in three or more sessions belongs in the agent's instructions.
+3. **One edit per pattern**, with the old text, the new text and a task to run again.
+4. **A number to beat.** Run it again after two weeks: the share falls or the edit goes.
+5. **Kind to fix table.** Instructions change before the model does.
+6. **A log and a tally** for several agents (`--worklog`, `scripts/retro_tally.py`).
+7. **Grade one output** on six points, and a monthly goal report when you need one.
 
 </details>
 
@@ -109,28 +128,27 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/ai-performance-coach-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It finds your work log and transcripts folder, then asks the review cycle and who owns each kind of fix. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+You get the share of corrections first, before any question. Then the skill asks whether it may read the lines. It reads
+`.crew/profile.md` (shared by every crew member) and `.crew/ai-performance-coach-agent.md` if they exist and asks at most 2 short questions
+with defaults. Skip any question, or say "reconfigure" later. No secrets are stored, only environment variable names.
 
 ## How it works
 
 1. The skill is one folder: `skills/ai-performance-coach-agent/SKILL.md` plus 4 reference files that load only when a step needs them and one standard-library script.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown and one read-only Python script: no binary, no background process and no account.
+4. The skill is Markdown and two small Python scripts (standard library, no network): no binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
-- Back every grade with a link or a quote. If there is nothing to point to, write "unmeasured".
-- Talk about the setup (instructions, tools, hand-offs). Do not assign fault.
-- Write each suggested change as a before and after: the current wording and the new wording.
+- Count first, then read, then judge. Never invent a number, a quote or an incident.
+- Read the person's own lines only after a yes. Never put them in a file someone else will see.
+- Two incidents make a pattern. One is enough when a customer saw it.
+- Talk about the setup, not about fault. Sometimes the request was unclear: say so kindly.
+- Change instructions before the model.
+- You propose the edit. It is written only after a yes.
 
 </details>
 
@@ -141,16 +159,20 @@ From `SKILL.md`, word for word:
 
 The skill loads when a request looks like one of these:
 
-- "Run this week's retro on our agents."
+- "I keep telling Claude the same thing. Fix that."
 - "Our writer agent keeps making the same mistake. Find out why."
-- "Build an agent scorecard for last month."
-- "Grade this output from the research agent."
+- "How often do I have to correct my agent?"
 - "Quality dropped after we changed the prompt. Is this a prompt regression?"
+- "Run this week's retro on our agents."
+- "Grade this output from the research agent."
 
 ## Example prompts
 
 ```text
-Here is worklog.csv for the last two weeks. Count it, run the retro and propose exact instruction edits.
+Find what I had to correct in the last 30 days and give me one edit to my instructions.
+Which instructions did I type again and again? Put them in CLAUDE.md after I say yes.
+We changed the instructions two weeks ago. Did the corrections fall?
+Here are ten outputs I sent back. Find the pattern and write the before and after.
 ```
 
 ```text
@@ -303,6 +325,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only, no network
 pip install skills-ref && agentskills validate skills/ai-performance-coach-agent   # the skills-ref package installs agentskills
 ```
 

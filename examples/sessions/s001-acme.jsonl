@@ -1,0 +1,8 @@
+{"type":"user","uuid":"u1-0","cwd":"/work/acme-forms","timestamp":"2026-08-31T09:06:00Z","message":{"role":"user","content":"Write the release post for version 2."}}
+{"type":"assistant","timestamp":"2026-08-31T09:06:00Z","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]}}
+{"type":"user","uuid":"u1-1","cwd":"/work/acme-forms","timestamp":"2026-08-31T09:12:00Z","message":{"role":"user","content":"No, I said no exclamation marks."}}
+{"type":"assistant","timestamp":"2026-08-31T09:12:00Z","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]}}
+{"type":"user","uuid":"u1-2","cwd":"/work/acme-forms","timestamp":"2026-08-31T09:18:00Z","message":{"role":"user","content":"Good. Save it."}}
+{"type":"assistant","timestamp":"2026-08-31T09:18:00Z","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]}}
+{"type":"user","uuid":"u1-3","cwd":"/work/acme-forms","timestamp":"2026-08-31T09:24:00Z","message":{"role":"user","content":"Use British spelling in everything you write."}}
+{"type":"assistant","timestamp":"2026-08-31T09:24:00Z","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]}}

@@ -2,6 +2,18 @@
 
 All notable changes to AI performance coach are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/find_corrections.py` finds every time you corrected the agent in Claude Code sessions or a chat export. It gives the
+  share in 100 per week and per kind, the instructions you typed in three or more sessions and, if you ask for it, the work log
+  for `retro_tally.py`. It prints none of your words unless you add `--show`.
+- Changed: you no longer need a work log to start. The weekly and monthly reviews for several agents are the second step.
+- Fixed: `retro_tally.py` crashed on a reason with a comma and no quotes. It names the line now.
+- Fixed: "Accepted." with a full stop was counted as sent back.
+- Fixed: a verdict it does not know was counted as sent back without a word. It is still counted, and named now.
+- Fixed: a log without rows printed "No reason repeats" and ended as fine. It is exit code 2 now. Files saved by Excel (UTF-16,
+  semicolons) are read.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

@@ -2,9 +2,11 @@
 """Count a work log of AI agent runs and flag reasons that repeat.
 
 Reads CSV or JSONL with the columns agent, task, verdict and reason. A verdict of accepted, pass, ok, done, approve, approved,
-approve with fixes, ship, shipped or merged counts as accepted; anything else counts as sent back. Prints runs and send-backs per agent, counts per agent and reason, flags
+approve with fixes, ship, shipped or merged counts as accepted, in any case and with or without a full stop. Anything else counts
+as sent back, and a word it does not know is named so you can check it. Prints runs and send-backs per agent, counts per agent and reason, flags
 any reason seen --min times or more for one agent and prints a blank pattern entry for each flag.
-Standard library only. Reads files, writes nothing.
+It counts the words you wrote down: two spellings of one reason are two reasons, and it cannot tell whether a verdict was fair.
+Exit codes: 0 printed, 2 the log could not be read or has no rows. Standard library only. Reads files, writes nothing.
 """
 import argparse
 import csv
@@ -15,6 +17,8 @@ from collections import Counter
 
 ACCEPTED = {"accepted", "accept", "pass", "passed", "ok", "done", "approve", "approved", "approve with fixes",
             "ship", "shipped", "merged"}
+SENT_BACK = {"sent back", "send back", "returned", "rejected", "reject", "no", "fail", "failed", "redo", "rework", "changes requested",
+             "needs work", "needs changes", "must fix", "not accepted", "wrong"}
 COLUMNS = ("agent", "task", "verdict", "reason")
 
 
@@ -22,23 +26,44 @@ def norm(value):
     return " ".join(str(value or "").strip().lower().split())
 
 
+def verdict(value):
+    return norm(value).strip(" .!*")
+
+
+def odd_verdicts(rows):
+    """Verdicts that are neither a known yes nor a known no, with their count."""
+    return Counter(r["verdict"] or "(empty)" for r in rows if r["verdict"] not in ACCEPTED and r["verdict"] not in SENT_BACK)
+
+
 def parse(text):
     """Return a list of row dicts from CSV or JSONL text. Raises ValueError on a missing column."""
-    stripped = text.lstrip()
-    if stripped.startswith("{"):
-        rows = [json.loads(line) for line in text.splitlines() if line.strip()]
+    text = text.lstrip("\ufeff")
+    if text.lstrip().startswith("{"):
+        numbered = [(n, json.loads(line)) for n, line in enumerate(text.splitlines(), 1) if line.strip()]
+        for n, r in numbered:
+            if not isinstance(r, dict):
+                raise ValueError(f"line {n} is not an object with agent, task, verdict and reason")
     else:
-        rows = list(csv.DictReader(io.StringIO(text)))
-    if not rows:
+        first = text.lstrip().splitlines()[0] if text.strip() else ""
+        cut = ";" if first.count(";") > first.count(",") else "\t" if "\t" in first else ","
+        reader = csv.DictReader(io.StringIO(text), delimiter=cut)
+        numbered = [(reader.line_num, r) for r in reader]
+    if not numbered:
         return []
-    keys = {k.strip().lower() for k in rows[0].keys()}
+    keys = {str(k).strip().lower() for k in numbered[0][1] if k is not None}
     missing = [c for c in COLUMNS if c not in keys]
     if missing:
         raise ValueError("missing column(s): " + ", ".join(missing))
     out = []
-    for r in rows:
+    for n, r in numbered:
+        if None in r:
+            raise ValueError(f"line {n} has more cells than the heading. Put quotes around a text with a comma in it: \"too long, wrong tone\"")
         r = {k.strip().lower(): v for k, v in r.items()}
-        out.append({c: norm(r.get(c)) for c in COLUMNS})
+        if not any(norm(v) for v in r.values()):
+            continue
+        row = {c: norm(r.get(c)) for c in COLUMNS}
+        row["verdict"] = verdict(r.get("verdict"))
+        out.append(row)
     return out
 
 
@@ -126,12 +151,19 @@ def main(argv=None):
     ap.add_argument("--min", type=int, default=2, help="flag a reason seen this many times (default 2)")
     a = ap.parse_args(argv)
     try:
-        with open(a.log, encoding="utf-8") as fh:
-            rows = parse(fh.read())
+        with open(a.log, "rb") as fh:
+            raw = fh.read()
+        rows = parse(raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig"))
     except (OSError, ValueError, json.JSONDecodeError) as e:
         print(f"retro_tally: {e}", file=sys.stderr)
         return 2
+    if not rows:
+        print(f"retro_tally: {a.log} has no rows, so nothing was counted", file=sys.stderr)
+        return 2
     sys.stdout.write(render(*tally(rows, a.min)))
+    odd = odd_verdicts(rows)
+    if odd:
+        print("\nCheck these verdicts, they were counted as sent back: " + ", ".join(f"{v} ({n})" for v, n in odd.items()))
     return 0
 
 

@@ -1,0 +1,8 @@
+{"type":"user","uuid":"u8-0","cwd":"/work/acme-forms","timestamp":"2026-09-11T09:06:00Z","message":{"role":"user","content":"Update the pricing page."}}
+{"type":"assistant","timestamp":"2026-09-11T09:06:00Z","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]}}
+{"type":"user","uuid":"u8-1","cwd":"/work/acme-forms","timestamp":"2026-09-11T09:12:00Z","message":{"role":"user","content":"Do not use exclamation marks in texts."}}
+{"type":"assistant","timestamp":"2026-09-11T09:12:00Z","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]}}
+{"type":"user","uuid":"u8-2","cwd":"/work/acme-forms","timestamp":"2026-09-11T09:18:00Z","message":{"role":"user","content":"Good."}}
+{"type":"assistant","timestamp":"2026-09-11T09:18:00Z","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]}}
+{"type":"user","uuid":"u8-3","cwd":"/work/acme-forms","timestamp":"2026-09-11T09:24:00Z","message":{"role":"user","content":"Publish the draft."}}
+{"type":"assistant","timestamp":"2026-09-11T09:24:00Z","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]}}

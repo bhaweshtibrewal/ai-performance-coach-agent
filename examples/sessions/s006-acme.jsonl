@@ -1,0 +1,8 @@
+{"type":"user","uuid":"u6-0","cwd":"/work/acme-forms","timestamp":"2026-09-08T09:06:00Z","message":{"role":"user","content":"Add a test for the discount."}}
+{"type":"assistant","timestamp":"2026-09-08T09:06:00Z","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]}}
+{"type":"user","uuid":"u6-1","cwd":"/work/acme-forms","timestamp":"2026-09-08T09:12:00Z","message":{"role":"user","content":"You forgot to run the tests."}}
+{"type":"assistant","timestamp":"2026-09-08T09:12:00Z","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]}}
+{"type":"user","uuid":"u6-2","cwd":"/work/acme-forms","timestamp":"2026-09-08T09:18:00Z","message":{"role":"user","content":"Good."}}
+{"type":"assistant","timestamp":"2026-09-08T09:18:00Z","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]}}
+{"type":"user","uuid":"u6-3","cwd":"/work/acme-forms","timestamp":"2026-09-08T09:24:00Z","message":{"role":"user","content":"Now update the changelog."}}
+{"type":"assistant","timestamp":"2026-09-08T09:24:00Z","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]}}

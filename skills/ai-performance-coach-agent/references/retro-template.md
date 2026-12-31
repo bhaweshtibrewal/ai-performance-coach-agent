@@ -7,6 +7,8 @@
 - Actions blocked by a permission or safety check.
 - Claims that turned out to be false.
 
+No log yet? `scripts/find_corrections.py --worklog worklog.csv` writes one from the sessions.
+
 ## When it is a pattern
 - A mistake type appears two or more times in the week.
 - Or it appears once with serious impact, such as a false claim that reached a customer.
@@ -42,7 +44,8 @@ The review is complete when each pattern has incidents, a cause and a before and
 
 ## Correction classes from transcripts
 
-Read the human's pushback in the period (read-only, in-scope projects only) and sort it:
+`scripts/find_corrections.py` sorts what it finds into seven kinds plus "stopped by hand". For a review by hand, read the
+human's pushback in the period (read-only, in-scope projects only) and sort it:
 
 | Class | Example signal |
 |---|---|

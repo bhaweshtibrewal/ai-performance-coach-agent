@@ -1,0 +1,8 @@
+{"type":"user","uuid":"u3-0","cwd":"/work/acme-forms","timestamp":"2026-09-02T09:06:00Z","message":{"role":"user","content":"Draft a reply to the refund mail."}}
+{"type":"assistant","timestamp":"2026-09-02T09:06:00Z","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]}}
+{"type":"user","uuid":"u3-1","cwd":"/work/acme-forms","timestamp":"2026-09-02T09:12:00Z","message":{"role":"user","content":"Use British spelling in everything you write, please."}}
+{"type":"assistant","timestamp":"2026-09-02T09:12:00Z","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]}}
+{"type":"user","uuid":"u3-2","cwd":"/work/acme-forms","timestamp":"2026-09-02T09:18:00Z","message":{"role":"user","content":"Shorter."}}
+{"type":"assistant","timestamp":"2026-09-02T09:18:00Z","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]}}
+{"type":"user","uuid":"u3-3","cwd":"/work/acme-forms","timestamp":"2026-09-02T09:24:00Z","message":{"role":"user","content":"Thanks."}}
+{"type":"assistant","timestamp":"2026-09-02T09:24:00Z","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]}}
