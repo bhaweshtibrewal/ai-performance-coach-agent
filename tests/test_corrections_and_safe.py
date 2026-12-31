@@ -114,3 +114,12 @@ def test_files_older_than_the_period_are_skipped_and_said():
     os.utime(d / "old.jsonl", (1e9, 1e9))
     _, out, _ = call(F, "--logs", d, "--today", "2026-09-12")
     assert "1 messages you typed" in out and "1 older files not opened" in out
+
+
+def test_scripts_and_notices_are_not_a_person():
+    line = "always write the report in plain english"
+    rows = [said(line, promptSource="sdk", entrypoint="sdk-cli"), said("it does not work", origin={"kind": "task-notification"})]
+    d = logs(a=rows, b=rows, c=rows + [said("hello", origin={"kind": "human"}), said("why do i need to say this again")])
+    _, out, _ = call(F, "--logs", d, "--days", 0)
+    assert "2 messages you typed" in out and "6 messages not typed by a person" in out
+    assert "CORRECTIONS: 1 of 2" in out and "SESSIONS: 0" in out

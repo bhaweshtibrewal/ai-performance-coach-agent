@@ -25,12 +25,12 @@ from pathlib import Path
 
 # The first kind that matches wins, so the more telling kinds stand first.
 KINDS = [
-    ("instruction repeated", r"\b(i|we) (already |just )?(said|told you|asked you|asked for)\b|\bas i said\b|\bhow many times\b|\bonce again\b|^again\b|\bi keep (telling|saying|asking)\b|\bstop (doing|adding|using|asking|writing)\b"),
+    ("instruction repeated", r"\b(i|we) (already |just )?(said|told you|asked you|asked for)\b|\bas i said\b|\bhow many times\b|\bonce again\b|^again\b|\bi keep (telling|saying|asking)\b|\bstop (doing|adding|using|asking|writing)\b|\bwhy .{0,40}\b(again|every ?(day|time)|repeatedly|always|keep)\b"),
     ("went beyond the request", r"\b(i|we) (did ?n.?t|did not|never) ask(ed)?\b|\bwhy did you (change|delete|remove|add|touch|rename|create)|\b(do ?n.?t|do not) touch\b|\bleave .{1,40} alone\b|\bonly (change|touch|edit) "),
     ("said done, was not", r"\bstill (broken|failing|fails|does ?n.?t|does not|not|the same|missing|wrong)\b|\b(does ?n.?t|does not|did ?n.?t|did not) work\b|\bnot working\b|\bsame (error|problem|issue|bug)\b|\byou said (it|that|this|you)\b"),
     ("step left out", r"\byou (forgot|missed|skipped|left out|did ?n.?t (finish|do|run|add|update|include))\b|\bnot (done|finished|complete)\b|\bincomplete\b"),
     ("undo", r"\b(undo|revert|roll (it |that |this )?back|put (it|that|this) back|restore)\b"),
-    ("wrong result", r"\b(that|this|it)( is|.?s) (wrong|incorrect|not right|not correct|not what)\b|\bnot what i\b|\bwrong (file|number|date|name|folder|account|page|version|answer|one)\b|^(no|nope|wrong)\b[ ,.!:]"),
+    ("wrong result", r"\b(that|this|it)( is|.?s) (wrong|incorrect|not right|not correct|not what)\b|\bnot what i\b|\bwrong (file|number|date|name|folder|account|page|version|answer|one)\b|^(no|nope|wrong)\b[ ,.!:]|\bi (do ?n.?t|do not) (like|want|appreciate)\b|\b(looks?|feels?) (bad|wrong|off|cheap|ugly|broken)\b|\bnot (good|clear) (enough|at all)\b"),
     ("too long or wrong form", r"\b(too long|too short|make it shorter|too complicated|wrong format|wrong language|simpler please|plain english)\b"),
 ]
 KINDS = [(n, re.compile(p, re.I | re.M)) for n, p in KINDS]
@@ -102,6 +102,10 @@ def from_logs(root, stats, since=None):
                 continue
             if not isinstance(ev, dict) or ev.get("type") != "user" or ev.get("isSidechain") or ev.get("isMeta") or ev.get("isCompactSummary"):
                 continue
+            origin = ev.get("origin").get("kind") if isinstance(ev.get("origin"), dict) else ev.get("origin")
+            if (origin or "human") != "human" or ev.get("promptSource") in ("sdk", "system") or str(ev.get("entrypoint", "")).startswith("sdk") and not origin:
+                stats["messages not typed by a person"] += 1  # a script, a schedule or a notice from the tool
+                continue
             msg = ev.get("message") if isinstance(ev.get("message"), dict) else {}
             text = text_of(msg.get("content")).strip()
             if not text or text.startswith(("<", "Caveat:", "/")) and not own_words(text):
@@ -146,6 +150,8 @@ def standing_orders(turns, least=3):
     """Sentences typed in several sessions, also with small changes in wording."""
     groups, index = [], defaultdict(set)
     for session, place, _, _, text in turns:
+        if len(text) > 1500 or text.startswith("[Request interrupted"):  # a pasted brief is not an instruction typed again
+            continue
         for s in re.split(r"(?<=[.!?])\s+|\n+", own_words(text)):
             words = frozenset(w for w in re.findall(r"[a-z0-9']+", s.lower()) if w not in SMALL)
             if not 3 <= len(words) <= 25:
