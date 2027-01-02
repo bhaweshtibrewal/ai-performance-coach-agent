@@ -123,3 +123,10 @@ def test_scripts_and_notices_are_not_a_person():
     _, out, _ = call(F, "--logs", d, "--days", 0)
     assert "2 messages you typed" in out and "6 messages not typed by a person" in out
     assert "CORRECTIONS: 1 of 2" in out and "SESSIONS: 0" in out
+
+
+def test_project_flag_finds_folders_with_marks_or_long_names():
+    for name in ("Tom's app (v2)", "customer-portal-redesign-workspace-2026-q4-final"):
+        d = logs(a=[said("hi", cwd="/w/" + name), said("that is wrong", cwd="/w/" + name)])
+        code, out, _ = call(F, "--logs", d, "--days", 0, "--project", name)
+        assert code == 0 and "1 of 2" in out, name

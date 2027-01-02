@@ -79,6 +79,11 @@ def text_of(content):
     return ""
 
 
+def folder(path):
+    """The short, safe folder name a session is filed under (also applied to --project, so both sides match)."""
+    return re.sub(r"[^\w .-]", "?", re.split(r"[\\/]", str(path))[-1])[:40]
+
+
 def from_logs(root, stats, since=None):
     """(session, place, time, project, text) for each message a person typed in a main session."""
     seen = set()
@@ -114,8 +119,7 @@ def from_logs(root, stats, since=None):
                 if ev["uuid"] in seen:  # a resumed session copies earlier lines
                     continue
                 seen.add(ev["uuid"])
-            folder = re.sub(r"[^\w .-]", "?", re.split(r"[\\/]", str(ev.get("cwd") or "agent"))[-1])[:40]
-            yield path.stem, f"{path.stem[:8]}:{no}", parse_ts(ev.get("timestamp")), folder or "agent", text
+            yield path.stem, f"{path.stem[:8]}:{no}", parse_ts(ev.get("timestamp")), folder(ev.get("cwd") or "agent") or "agent", text
 
 
 def from_chat(path, stats):
@@ -198,7 +202,7 @@ def main(argv=None):
     except (ValueError, OSError) as e:
         print(f"find_corrections: cannot read {src.name}: {type(e).__name__}", file=sys.stderr)
         return 2
-    turns = [t for t in turns if (not since or not t[2] or since <= t[2] <= now) and (not a.project or t[3] == a.project)]
+    turns = [t for t in turns if (not since or not t[2] or since <= t[2] <= now) and (not a.project or t[3] == folder(a.project))]
     if not turns:
         print(f"find_corrections: nothing to count. {stats['files']} files read, no message typed by a person" + (f" in the last {a.days} days" if a.days else "")
               + (". A chat text needs lines that start with You: or User:" if a.chat else ""), file=sys.stderr)

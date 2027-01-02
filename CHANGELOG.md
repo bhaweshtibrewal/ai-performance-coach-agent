@@ -2,6 +2,10 @@
 
 All notable changes to AI performance coach are listed here. Versions follow semantic versioning.
 
+## v0.5.3
+
+- `find_corrections.py --project` now also finds a folder with an apostrophe or brackets in its name. It finds a name longer than 40 letters too. Before, it found nothing and said no message was typed.
+
 ## v0.5.2
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.
